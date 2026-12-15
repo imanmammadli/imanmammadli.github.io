@@ -51,18 +51,17 @@
   },
   {
     "id": "relay",
-    "title": "Relay",
-    "year": "2022",
+    "title": "No Coffee",
+    "year": "2026",
     "category": "Mobile Development",
-    "description": "A cross-platform messaging SDK for mobile applications designed for reliability and consistency in low-connectivity environments.",
+    "link": "https://github.com/imanmammadli/noCoffee",
+    "featured": true,
     "tags": [
       "Mobile Development",
-      "Swift",
-      "Kotlin",
-      "React Native"
+      "Flutter",
+      "Figma"
     ],
-    "link": "",
-    "featured": true
+    "description": "A mobile app (Android and iOS, built with Flutter) that helps you cut down on caffeine with a plan that steps down week by week. No accounts, no servers: everything stays on your device.\n\nI built this on my own as a portfolio project, from the design to the code. It is not published on any app store."
   },
   {
     "id": "prism",
