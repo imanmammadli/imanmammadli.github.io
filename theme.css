@@ -59,6 +59,7 @@ h2 { font-size:clamp(2rem, 4vw, 3rem); line-height:1.1; font-weight:300; }
 .hero-grid { display:grid; grid-template-columns:1fr auto; gap:5rem; align-items:start; }
 .lead { max-width:34rem; font-size:1.1rem; line-height:1.7; color:rgba(42,39,37,.72); margin:0 0 2rem; }
 .lead.small { max-width:30rem; }
+.hero .lead { max-width:48rem; font-size:1.15rem; }
 .socials { display:flex; flex-wrap:wrap; gap:1.5rem; margin-bottom:2rem; }
 .socials a, .view-all, .mobile-view-all { color:var(--muted-foreground); font-size:.9rem; }
 .socials a:hover, .view-all:hover, .mobile-view-all:hover { color:var(--foreground); }
