@@ -1,0 +1,46 @@
+/* Blog styles — used by blog.html and admin/index.html (on top of theme.css) */
+
+.post-list { display:flex; flex-direction:column; border-bottom:1px solid var(--border); }
+.post-item {
+  display:grid; grid-template-columns:9rem 1fr; gap:2rem;
+  padding:2rem 0; border-top:1px solid var(--border);
+}
+.post-item .mono { font-size:.68rem; color:var(--muted-foreground); padding-top:.45rem; }
+.post-item h2 { font-size:1.6rem; font-weight:400; margin:0 0 .5rem; }
+.post-item h2 a:hover { text-decoration:underline; text-underline-offset:.2em; }
+.post-item p { color:var(--muted-foreground); margin:0; line-height:1.65; }
+.post-item .tags { padding-top:.9rem; margin-top:0; }
+.empty-state { color:var(--muted-foreground); padding:3rem 0; border-top:1px solid var(--border); }
+
+.back-link { display:inline-block; color:var(--muted-foreground); font-size:.9rem; margin-bottom:2.5rem; }
+.back-link:hover { color:var(--foreground); }
+.post-header { margin-bottom:3rem; }
+.post-header .page-title { margin-bottom:1rem; }
+.post-header .mono { font-size:.7rem; color:var(--muted-foreground); }
+.post-header .tags { padding-top:1rem; }
+
+.prose { max-width:42rem; font-size:1.08rem; line-height:1.8; color:rgba(42,39,37,.85); }
+.prose h1, .prose h2, .prose h3 { font-weight:400; margin:2.5rem 0 1rem; line-height:1.2; }
+.prose h1 { font-size:2.2rem; letter-spacing:0; }
+.prose h2 { font-size:1.8rem; }
+.prose h3 { font-size:1.35rem; font-weight:500; }
+.prose p { margin:0 0 1.3rem; }
+.prose a { text-decoration:underline; text-underline-offset:.2em; }
+.prose img { max-width:100%; height:auto; display:block; margin:2rem 0; }
+.prose li { font-size:inherit; color:inherit; }
+.prose ul, .prose ol { margin:0 0 1.3rem; }
+.prose blockquote {
+  margin:1.5rem 0; padding:.2rem 0 .2rem 1.25rem;
+  border-left:2px solid var(--foreground); color:var(--muted-foreground); font-style:italic;
+}
+.prose code { font-family:'DM Mono', monospace; font-size:.85em; background:var(--muted); padding:.1rem .35rem; }
+.prose pre { background:#2A2725; color:#F6F4F0; padding:1.25rem; overflow-x:auto; margin:0 0 1.5rem; }
+.prose pre code { background:none; padding:0; color:inherit; }
+.prose table { border-collapse:collapse; width:100%; margin:0 0 1.5rem; font-size:.95rem; }
+.prose th, .prose td { border:1px solid var(--border); padding:.5rem .75rem; text-align:left; }
+.prose hr { border:0; border-top:1px solid var(--border); margin:2.5rem 0; }
+
+@media (max-width: 700px) {
+  .post-item { grid-template-columns:1fr; gap:.4rem; padding:1.6rem 0; }
+  .post-item .mono { padding-top:0; }
+}

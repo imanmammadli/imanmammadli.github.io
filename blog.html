@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Iman Mammadli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">Iman Mammadli</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a class="active" href="blog.html">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container" id="app">
+      <p class="mono muted">Loading…</p>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <span class="mono">© 2026 Iman Mammadli</span>
+    <span class="mono">Azerbaijan Baku, AZ</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <script>
+    const app = document.getElementById('app');
+    const bust = () => '?v=' + Date.now();   // always fetch the latest version
+
+    function el(tag, attrs = {}, text) {
+      const e = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+
+    function formatDate(d) {
+      const date = new Date(d + 'T00:00:00');
+      return isNaN(date) ? d : date.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+    }
+
+    function tagsEl(tags) {
+      const wrap = el('div', { class: 'tags' });
+      (tags || []).forEach(t => wrap.appendChild(el('span', {}, t)));
+      return wrap;
+    }
+
+    async function loadIndex() {
+      const res = await fetch('posts/index.json' + bust());
+      if (!res.ok) return [];
+      const posts = await res.json();
+      return posts
+        .filter(p => !p.draft)
+        .sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    function renderList(posts) {
+      app.innerHTML = '';
+      app.appendChild(el('p', { class: 'eyebrow' }, 'Writing'));
+      app.appendChild(el('h1', { class: 'page-title' }, 'Blog'));
+
+      if (!posts.length) {
+        app.appendChild(el('p', { class: 'empty-state' }, 'No posts yet.'));
+        return;
+      }
+      const list = el('div', { class: 'post-list' });
+      posts.forEach(p => {
+        const item = el('article', { class: 'post-item' });
+        item.appendChild(el('span', { class: 'mono' }, formatDate(p.date)));
+        const body = el('div');
+        const h2 = el('h2');
+        h2.appendChild(el('a', { href: 'blog.html?p=' + encodeURIComponent(p.slug) }, p.title));
+        body.appendChild(h2);
+        if (p.summary) body.appendChild(el('p', {}, p.summary));
+        if (p.tags && p.tags.length) body.appendChild(tagsEl(p.tags));
+        item.appendChild(body);
+        list.appendChild(item);
+      });
+      app.appendChild(list);
+    }
+
+    async function renderPost(slug, posts) {
+      const meta = posts.find(p => p.slug === slug);
+      if (!meta) { app.innerHTML = ''; app.appendChild(el('p', { class: 'empty-state' }, 'Post not found.')); return; }
+
+      const res = await fetch('posts/' + encodeURIComponent(slug) + '.md' + bust());
+      const md = res.ok ? await res.text() : '';
+
+      document.title = meta.title + ' — Iman Mammadli';
+      app.innerHTML = '';
+      app.appendChild(el('a', { class: 'back-link', href: 'blog.html' }, '← All posts'));
+      const header = el('header', { class: 'post-header' });
+      header.appendChild(el('h1', { class: 'page-title' }, meta.title));
+      header.appendChild(el('p', { class: 'mono' }, formatDate(meta.date)));
+      if (meta.tags && meta.tags.length) header.appendChild(tagsEl(meta.tags));
+      app.appendChild(header);
+
+      const article = el('article', { class: 'prose' });
+      article.innerHTML = DOMPurify.sanitize(marked.parse(md));
+      app.appendChild(article);
+    }
+
+    (async () => {
+      try {
+        const posts = await loadIndex();
+        const slug = new URLSearchParams(location.search).get('p');
+        slug ? await renderPost(slug, posts) : renderList(posts);
+      } catch (e) {
+        app.innerHTML = '';
+        app.appendChild(el('p', { class: 'empty-state' }, 'Could not load posts.'));
+      }
+    })();
+  </script>
+</body>
+</html>

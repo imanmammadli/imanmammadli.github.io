@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Iman Mammadli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../blog.css">
+  <style>
+    body { min-height:100vh; display:flex; flex-direction:column; }
+    .admin-wrap { width:min(100% - 3rem, 80rem); margin-inline:auto; padding:2.5rem 0 4rem; flex:1; }
+    .hidden { display:none !important; }
+
+    .btn {
+      cursor:pointer; background:transparent; color:var(--foreground);
+      border:1px solid rgba(42,39,37,.25); padding:.55rem 1rem; font-size:.85rem; transition:.15s;
+    }
+    .btn:hover { background:var(--foreground); color:var(--background); }
+    .btn.primary { background:var(--foreground); color:var(--background); }
+    .btn.primary:hover { opacity:.85; }
+    .btn.danger { color:#A2463A; border-color:rgba(162,70,58,.4); }
+    .btn.danger:hover { background:#A2463A; color:#fff; }
+    .btn:disabled { opacity:.4; cursor:default; }
+    .btn.small { padding:.35rem .7rem; font-size:.75rem; }
+
+    label { display:block; font:.65rem 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-foreground); margin:0 0 .4rem; }
+    input[type=text], input[type=password], input[type=date], textarea {
+      width:100%; font:inherit; font-size:.95rem; color:var(--foreground);
+      background:#fff; border:1px solid var(--border); padding:.6rem .75rem; outline:none;
+    }
+    input:focus, textarea:focus { border-color:rgba(42,39,37,.45); }
+    textarea { resize:vertical; }
+    .hint { font-size:.85rem; color:var(--muted-foreground); }
+    .hint a { text-decoration:underline; }
+
+    /* login */
+    .login { max-width:32rem; margin:4rem auto; }
+    .login h1 { font-size:2.6rem; margin-bottom:1rem; }
+    .login ol { margin:1rem 0 2rem; }
+    .login li { font-size:.92rem; }
+    .row { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; }
+
+    /* main layout */
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:2rem; flex-wrap:wrap; }
+    .topbar h1 { font-size:1.8rem; margin:0; font-weight:400; }
+    .layout { display:grid; grid-template-columns:17rem 1fr; gap:2.5rem; align-items:start; }
+
+    .sidebar { position:sticky; top:1.5rem; }
+    .sidebar .btn { width:100%; margin-bottom:1rem; }
+    .post-links { border-top:1px solid var(--border); max-height:70vh; overflow:auto; }
+    .post-link {
+      display:block; width:100%; text-align:left; cursor:pointer; background:none; border:0;
+      border-bottom:1px solid var(--border); padding:.75rem .5rem; color:var(--foreground);
+    }
+    .post-link:hover { background:var(--card); }
+    .post-link.active { background:var(--card); box-shadow:inset 2px 0 0 var(--foreground); }
+    .post-link .t { display:block; font-size:.95rem; }
+    .post-link .d { font:.62rem 'DM Mono',monospace; color:var(--muted-foreground); }
+    .badge { font:.58rem 'DM Mono',monospace; background:var(--muted); padding:.05rem .35rem; margin-left:.35rem; }
+
+    .meta-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:1rem; margin-bottom:1rem; }
+    .meta-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+    .field { margin-bottom:1rem; }
+    .check { display:flex; align-items:center; gap:.5rem; font-size:.9rem; cursor:pointer; text-transform:none; letter-spacing:0; font-family:inherit; color:var(--foreground); }
+
+    .editor-toolbar { display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:.5rem; flex-wrap:wrap; }
+    .tabs { display:none; gap:.25rem; }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+    #body { min-height:32rem; font:.9rem/1.65 'DM Mono',monospace; }
+    .preview { background:#fff; border:1px solid var(--border); padding:1.25rem 1.5rem; min-height:32rem; max-height:75vh; overflow:auto; }
+    .preview .prose { font-size:1rem; }
+
+    .actions { display:flex; gap:.75rem; margin-top:1.5rem; flex-wrap:wrap; align-items:center; }
+    .status { font:.75rem 'DM Mono',monospace; color:var(--muted-foreground); }
+    .status.ok { color:#4E7A4D; }
+    .status.err { color:#A2463A; }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns:1fr; }
+      .sidebar { position:static; }
+      .post-links { max-height:14rem; }
+      .meta-grid, .meta-grid-2 { grid-template-columns:1fr; }
+      .tabs { display:flex; }
+      .split { grid-template-columns:1fr; }
+      .split.show-edit .preview { display:none; }
+      .split.show-preview #body { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner" style="width:min(100% - 3rem, 80rem)">
+      <a class="brand" lang="en" href="../index.html">Iman Mammadli · Admin</a>
+      <nav class="nav-links">
+        <a href="../blog.html" target="_blank">Saytda bax ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-wrap">
+
+    <!-- LOGIN -->
+    <section id="login" class="login hidden">
+      <p class="eyebrow">Admin panel</p>
+      <h1>Giriş</h1>
+      <p class="hint">Bu panel GitHub tokeni ilə işləyir. Token yalnız bu brauzerdə saxlanılır.</p>
+      <ol>
+        <li>GitHub → <a class="hint" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained token yarat</a></li>
+        <li><b>Repository access:</b> Only select repositories → <code>imanmammadli.github.io</code></li>
+        <li><b>Permissions → Contents:</b> Read and write</li>
+        <li>Tokeni kopyala və aşağıya yapışdır</li>
+      </ol>
+      <div class="field">
+        <label for="tokenInput">GitHub token</label>
+        <input id="tokenInput" type="password" placeholder="github_pat_…" autocomplete="off">
+      </div>
+      <div class="row">
+        <button class="btn primary" id="loginBtn">Daxil ol</button>
+        <span class="status" id="loginStatus"></span>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <section id="appView" class="hidden">
+      <div class="topbar">
+        <h1>Blog yazıları</h1>
+        <div class="row">
+          <span class="status" id="whoami"></span>
+          <button class="btn small" id="logoutBtn">Çıxış</button>
+        </div>
+      </div>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <button class="btn primary" id="newBtn">+ Yeni yazı</button>
+          <div class="post-links" id="postLinks"></div>
+        </aside>
+
+        <div>
+          <div class="field">
+            <label for="title">Başlıq</label>
+            <input id="title" type="text" placeholder="Yazının başlığı">
+          </div>
+          <div class="meta-grid">
+            <div>
+              <label for="slug">URL (slug)</label>
+              <input id="slug" type="text" placeholder="avtomatik">
+            </div>
+            <div>
+              <label for="date">Tarix</label>
+              <input id="date" type="date">
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <label class="check"><input type="checkbox" id="draft"> Qaralama (saytda görünməsin)</label>
+            </div>
+          </div>
+          <div class="meta-grid-2">
+            <div>
+              <label for="summary">Qısa təsvir</label>
+              <input id="summary" type="text" placeholder="Siyahıda başlığın altında görünür">
+            </div>
+            <div>
+              <label for="tags">Teqlər (vergüllə)</label>
+              <input id="tags" type="text" placeholder="Data Engineering, SQL">
+            </div>
+          </div>
+
+          <div class="editor-toolbar">
+            <label style="margin:0">Mətn (Markdown)</label>
+            <div class="row">
+              <div class="tabs">
+                <button class="btn small" id="tabEdit">Yaz</button>
+                <button class="btn small" id="tabPreview">Önizləmə</button>
+              </div>
+              <button class="btn small" id="imgBtn">Şəkil əlavə et</button>
+              <input type="file" id="imgInput" accept="image/*" class="hidden">
+            </div>
+          </div>
+          <div class="split show-edit" id="split">
+            <textarea id="body" placeholder="# Salam&#10;&#10;Yazını burada **markdown** ilə yaz…"></textarea>
+            <div class="preview"><div class="prose" id="preview"></div></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="saveBtn">Yayımla</button>
+            <button class="btn danger hidden" id="deleteBtn">Sil</button>
+            <span class="status" id="status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <script>
+  // ===== Settings =====
+  const OWNER  = 'imanmammadli';
+  const REPO   = 'imanmammadli.github.io';
+  const BRANCH = 'main';
+  const AUTHOR = { name: 'Iman Mammadli', email: 'imanmammadli@gmail.com' };
+  const INDEX_PATH = 'posts/index.json';
+  const TOKEN_KEY = 'adminiman_token';
+
+  const API = 'https://api.github.com';
+  const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+  const $ = id => document.getElementById(id);
+
+  let token = null;
+  let posts = [];          // contents of posts/index.json
+  let currentSlug = null;  // null = new post
+  let dirty = false;
+  let pendingImages = [];  // {path, base64} uploaded with next save
+
+  // ===== localStorage (may be unavailable) =====
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+    del(k) { try { localStorage.removeItem(k); } catch {} },
+  };
+
+  // ===== GitHub API =====
+  async function gh(path, opts = {}) {
+    const res = await fetch(API + path, {
+      ...opts,
+      cache: 'no-store',
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'Accept': opts.accept || 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        ...(opts.body ? { 'Content-Type': 'application/json' } : {}),
+      },
+    });
+    if (!res.ok) {
+      let msg = res.status + ' ' + res.statusText;
+      try { const j = await res.json(); if (j.message) msg += ' — ' + j.message; } catch {}
+      const err = new Error(msg); err.status = res.status; throw err;
+    }
+    return opts.accept === 'application/vnd.github.raw+json' ? res.text() : res.json();
+  }
+
+  async function readFile(path) {
+    try {
+      return await gh(`/repos/${OWNER}/${REPO}/contents/${encodeURI(path)}?ref=${BRANCH}`,
+                      { accept: 'application/vnd.github.raw+json' });
+    } catch (e) {
+      if (e.status === 404) return null;
+      throw e;
+    }
+  }
+
+  // Make ONE commit with several file changes.
+  // changes: [{path, content}] text file | [{path, base64}] binary | [{path, delete:true}]
+  async function commit(message, changes) {
+    const ref = await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);
+    const parentSha = ref.object.sha;
+    const parent = await gh(`/repos/${OWNER}/${REPO}/git/commits/${parentSha}`);
+
+    const tree = [];
+    for (const c of changes) {
+      if (c.delete) {
+        tree.push({ path: c.path, mode: '100644', type: 'blob', sha: null });
+      } else if (c.base64) {
+        const blob = await gh(`/repos/${OWNER}/${REPO}/git/blobs`, {
+          method: 'POST', body: JSON.stringify({ content: c.base64, encoding: 'base64' }),
+        });
+        tree.push({ path: c.path, mode: '100644', type: 'blob', sha: blob.sha });
+      } else {
+        tree.push({ path: c.path, mode: '100644', type: 'blob', content: c.content });
+      }
+    }
+
+    const newTree = await gh(`/repos/${OWNER}/${REPO}/git/trees`, {
+      method: 'POST', body: JSON.stringify({ base_tree: parent.tree.sha, tree }),
+    });
+    const now = new Date().toISOString();
+    const newCommit = await gh(`/repos/${OWNER}/${REPO}/git/commits`, {
+      method: 'POST',
+      body: JSON.stringify({
+        message, tree: newTree.sha, parents: [parentSha],
+        author: { ...AUTHOR, date: now }, committer: { ...AUTHOR, date: now },
+      }),
+    });
+    await gh(`/repos/${OWNER}/${REPO}/git/refs/heads/${BRANCH}`, {
+      method: 'PATCH', body: JSON.stringify({ sha: newCommit.sha }),
+    });
+  }
+
+  // ===== Helpers =====
+  function slugify(s) {
+    const map = { 'ə':'e','Ə':'e','ı':'i','İ':'i','ö':'o','Ö':'o','ü':'u','Ü':'u','ş':'s','Ş':'s','ç':'c','Ç':'c','ğ':'g','Ğ':'g' };
+    return s.replace(/[əƏıİöÖüÜşŞçÇğĞ]/g, ch => map[ch]).toLowerCase()
+      .normalize('NFKD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+  }
+  const today = () => new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD local
+  function setStatus(id, text, kind = '') { const s = $(id); s.textContent = text; s.className = 'status ' + kind; }
+  function sortPosts() { posts.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title)); }
+
+  function renderPreview() {
+    const html = DOMPurify.sanitize(marked.parse($('body').value || ''));
+    const div = $('preview');
+    div.innerHTML = html;
+    // images not deployed yet: show them from pending uploads or raw GitHub
+    div.querySelectorAll('img').forEach(img => {
+      const src = img.getAttribute('src') || '';
+      if (src.startsWith('/posts/')) {
+        const pending = pendingImages.find(p => '/' + p.path === src);
+        img.src = pending ? pending.dataUrl : RAW + src.slice(1);
+      }
+    });
+  }
+
+  // ===== Post list =====
+  function renderList() {
+    const wrap = $('postLinks');
+    wrap.innerHTML = '';
+    if (!posts.length) {
+      const p = document.createElement('p'); p.className = 'hint'; p.style.padding = '.75rem .5rem';
+      p.textContent = 'Hələ yazı yoxdur.'; wrap.appendChild(p); return;
+    }
+    posts.forEach(p => {
+      const b = document.createElement('button');
+      b.className = 'post-link' + (p.slug === currentSlug ? ' active' : '');
+      const t = document.createElement('span'); t.className = 't'; t.textContent = p.title;
+      if (p.draft) { const badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = 'qaralama'; t.appendChild(badge); }
+      const d = document.createElement('span'); d.className = 'd'; d.textContent = p.date;
+      b.append(t, d);
+      b.onclick = () => openPost(p.slug);
+      wrap.appendChild(b);
+    });
+  }
+
+  async function loadPosts() {
+    const raw = await readFile(INDEX_PATH);
+    posts = raw ? JSON.parse(raw) : [];
+    sortPosts();
+    renderList();
+  }
+
+  // ===== Editor =====
+  function confirmLeave() {
+    return !dirty || confirm('Yadda saxlanmamış dəyişikliklər itəcək. Davam edilsin?');
+  }
+
+  function newPost() {
+    if (!confirmLeave()) return;
+    currentSlug = null;
+    pendingImages = [];
+    $('title').value = ''; $('slug').value = ''; $('slug').disabled = false;
+    $('date').value = today(); $('summary').value = ''; $('tags').value = '';
+    $('draft').checked = false; $('body').value = '';
+    $('deleteBtn').classList.add('hidden');
+    $('saveBtn').textContent = 'Yayımla';
+    dirty = false; setStatus('status', '');
+    renderPreview(); renderList();
+    $('title').focus();
+  }
+
+  async function openPost(slug) {
+    if (!confirmLeave()) return;
+    const meta = posts.find(p => p.slug === slug);
+    if (!meta) return;
+    setStatus('status', 'Yüklənir…');
+    try {
+      const md = await readFile(`posts/${slug}.md`);
+      currentSlug = slug;
+      pendingImages = [];
+      $('title').value = meta.title; $('slug').value = meta.slug; $('slug').disabled = true;
+      $('date').value = meta.date; $('summary').value = meta.summary || '';
+      $('tags').value = (meta.tags || []).join(', '); $('draft').checked = !!meta.draft;
+      $('body').value = md || '';
+      $('deleteBtn').classList.remove('hidden');
+      $('saveBtn').textContent = 'Yadda saxla';
+      dirty = false; setStatus('status', '');
+      renderPreview(); renderList();
+    } catch (e) { setStatus('status', 'Xəta: ' + e.message, 'err'); }
+  }
+
+  async function save() {
+    const title = $('title').value.trim();
+    const slug = currentSlug || slugify($('slug').value.trim() || title);
+    const date = $('date').value || today();
+    if (!title) return setStatus('status', 'Başlıq boş ola bilməz.', 'err');
+    if (!slug) return setStatus('status', 'URL (slug) düzgün deyil.', 'err');
+    if (!currentSlug && posts.some(p => p.slug === slug))
+      return setStatus('status', `"${slug}" adlı yazı artıq var. Başqa URL yaz.`, 'err');
+
+    const meta = {
+      slug, title, date,
+      summary: $('summary').value.trim(),
+      tags: $('tags').value.split(',').map(t => t.trim()).filter(Boolean),
+      draft: $('draft').checked,
+    };
+
+    $('saveBtn').disabled = true;
+    setStatus('status', 'Göndərilir…');
+    try {
+      // re-read index right before saving, in case it changed elsewhere
+      const raw = await readFile(INDEX_PATH);
+      const fresh = raw ? JSON.parse(raw) : [];
+      const i = fresh.findIndex(p => p.slug === slug);
+      if (i >= 0) fresh[i] = meta; else fresh.push(meta);
+      fresh.sort((a, b) => b.date.localeCompare(a.date));
+
+      const body = $('body').value.replace(/\r\n/g, '\n');
+      const changes = [
+        { path: `posts/${slug}.md`, content: body.endsWith('\n') ? body : body + '\n' },
+        { path: INDEX_PATH, content: JSON.stringify(fresh, null, 2) + '\n' },
+        ...pendingImages
+          .filter(img => body.includes('/' + img.path))   // only images still used
+          .map(img => ({ path: img.path, base64: img.base64 })),
+      ];
+      const verb = currentSlug ? 'Update' : 'Add';
+      await commit(`${verb} post: ${title}`, changes);
+
+      posts = fresh; currentSlug = slug; pendingImages = [];
+      $('slug').value = slug; $('slug').disabled = true;
+      $('deleteBtn').classList.remove('hidden');
+      $('saveBtn').textContent = 'Yadda saxla';
+      dirty = false;
+      renderList();
+      setStatus('status', meta.draft
+        ? 'Qaralama yadda saxlanıldı ✓'
+        : 'Yayımlandı ✓ — saytda 1-2 dəqiqəyə görünəcək', 'ok');
+    } catch (e) {
+      setStatus('status', 'Xəta: ' + e.message, 'err');
+    } finally {
+      $('saveBtn').disabled = false;
+    }
+  }
+
+  async function removePost() {
+    if (!currentSlug) return;
+    const meta = posts.find(p => p.slug === currentSlug);
+    if (!confirm(`"${meta ? meta.title : currentSlug}" yazısı silinsin? Bunu GitHub tarixçəsindən geri qaytarmaq olar, amma saytdan dərhal çıxacaq.`)) return;
+    $('deleteBtn').disabled = true;
+    setStatus('status', 'Silinir…');
+    try {
+      const raw = await readFile(INDEX_PATH);
+      const fresh = (raw ? JSON.parse(raw) : []).filter(p => p.slug !== currentSlug);
+      await commit(`Delete post: ${meta ? meta.title : currentSlug}`, [
+        { path: `posts/${currentSlug}.md`, delete: true },
+        { path: INDEX_PATH, content: JSON.stringify(fresh, null, 2) + '\n' },
+      ]);
+      posts = fresh;
+      dirty = false;
+      newPost();
+      setStatus('status', 'Silindi ✓', 'ok');
+    } catch (e) {
+      setStatus('status', 'Xəta: ' + e.message, 'err');
+    } finally {
+      $('deleteBtn').disabled = false;
+    }
+  }
+
+  // ===== Images =====
+  function addImage(file) {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) return setStatus('status', 'Şəkil 5 MB-dan böyük olmamalıdır.', 'err');
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      const base64 = dataUrl.split(',')[1];
+      const ext = (file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const base = slugify(file.name.replace(/\.[^.]+$/, '')) || 'image';
+      const path = `posts/images/${Date.now()}-${base}.${ext}`;
+      pendingImages.push({ path, base64, dataUrl });
+      insertAtCursor(`\n![${base}](/${path})\n`);
+      setStatus('status', 'Şəkil əlavə olundu — yazı ilə birlikdə yüklənəcək.');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function insertAtCursor(text) {
+    const ta = $('body');
+    const s = ta.selectionStart, e = ta.selectionEnd;
+    ta.value = ta.value.slice(0, s) + text + ta.value.slice(e);
+    ta.selectionStart = ta.selectionEnd = s + text.length;
+    ta.focus();
+    dirty = true; renderPreview();
+  }
+
+  // ===== Login =====
+  async function tryLogin(t) {
+    token = t;
+    const repo = await gh(`/repos/${OWNER}/${REPO}`);
+    if (!repo.permissions || !repo.permissions.push) {
+      throw new Error('Bu tokenin reposuna yazma icazəsi yoxdur (Contents: Read and write lazımdır).');
+    }
+    return repo;
+  }
+
+  async function showApp() {
+    $('login').classList.add('hidden');
+    $('appView').classList.remove('hidden');
+    $('whoami').textContent = `${OWNER}/${REPO}`;
+    newPost();
+    try { await loadPosts(); } catch (e) { setStatus('status', 'Yazılar yüklənmədi: ' + e.message, 'err'); }
+  }
+
+  function showLogin(msg) {
+    token = null;
+    $('appView').classList.add('hidden');
+    $('login').classList.remove('hidden');
+    if (msg) setStatus('loginStatus', msg, 'err');
+  }
+
+  $('loginBtn').onclick = async () => {
+    const t = $('tokenInput').value.trim();
+    if (!t) return setStatus('loginStatus', 'Token daxil et.', 'err');
+    setStatus('loginStatus', 'Yoxlanılır…');
+    try {
+      await tryLogin(t);
+      store.set(TOKEN_KEY, t);
+      $('tokenInput').value = '';
+      setStatus('loginStatus', '');
+      showApp();
+    } catch (e) { showLogin('Giriş alınmadı: ' + e.message); }
+  };
+  $('tokenInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
+
+  $('logoutBtn').onclick = () => {
+    if (!confirmLeave()) return;
+    store.del(TOKEN_KEY); dirty = false; showLogin();
+  };
+
+  // ===== Wiring =====
+  $('newBtn').onclick = newPost;
+  $('saveBtn').onclick = save;
+  $('deleteBtn').onclick = removePost;
+  $('imgBtn').onclick = () => $('imgInput').click();
+  $('imgInput').onchange = e => { addImage(e.target.files[0]); e.target.value = ''; };
+  $('title').addEventListener('input', () => { if (!currentSlug) $('slug').placeholder = slugify($('title').value) || 'avtomatik'; });
+  ['title','slug','date','summary','tags','draft','body'].forEach(id =>
+    $(id).addEventListener('input', () => { dirty = true; if (id === 'body') renderPreview(); }));
+  $('body').addEventListener('keydown', e => {
+    if (e.key === 'Tab') { e.preventDefault(); insertAtCursor('  '); }
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 's' && !$('appView').classList.contains('hidden')) { e.preventDefault(); save(); }
+  });
+  $('tabEdit').onclick = () => { $('split').className = 'split show-edit'; };
+  $('tabPreview').onclick = () => { renderPreview(); $('split').className = 'split show-preview'; };
+  window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  // ===== Start =====
+  (async () => {
+    const saved = store.get(TOKEN_KEY);
+    if (!saved) return showLogin();
+    try { await tryLogin(saved); showApp(); }
+    catch (e) {
+      if (e.status === 401) store.del(TOKEN_KEY);
+      showLogin(e.status === 401 ? 'Tokenin vaxtı bitib və ya etibarsızdır. Yenisini daxil et.' : 'Xəta: ' + e.message);
+    }
+  })();
+  </script>
+</body>
+</html>
