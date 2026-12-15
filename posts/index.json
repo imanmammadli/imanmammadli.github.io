@@ -11,5 +11,17 @@
       "JavaScript"
     ],
     "draft": false
+  },
+  {
+    "slug": "machine-learning-giris",
+    "title": "Machine Learning | Giriş",
+    "date": "2024-03-11",
+    "summary": "Machine Learning nədir və necə təsəvvür edə bilərik? Ən sadə şəkildə başa salmağa çalışdım.",
+    "tags": [
+      "Machine Learning",
+      "Data Science",
+      "AI"
+    ],
+    "draft": false
   }
 ]
