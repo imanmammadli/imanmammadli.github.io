@@ -17,18 +17,18 @@
   },
   {
     "id": "sql-problems",
-    "title": "SQL Problems",
+    "title": "Hackerrank SQL Challenges",
     "year": "2024",
     "category": "Data Analytics",
-    "description": "This project contains various resources I used to improve my SQL query-solving skills and strengthen my understanding of database concepts, along with the answers to the questions from those resources.\n\nThe repository includes the SQL tasks I have solved and their corresponding solutions. The main purpose of this project is to strengthen my practical knowledge of SQL and databases and to organize my learning process.",
+    "link": "https://github.com/imanmammadli/hackerrankSQLchallenges",
+    "featured": true,
     "tags": [
       "SQL",
       "PostgreSQL",
       "TSQL",
       "Database Design"
     ],
-    "link": "",
-    "featured": true
+    "description": "This project contains various resources I used to improve my SQL query-solving skills and strengthen my understanding of database concepts, along with the answers to the questions from those resources.\n\nThe repository includes the SQL tasks I have solved and their corresponding solutions. The main purpose of this project is to strengthen my practical knowledge of SQL and databases and to organize my learning process."
   },
   {
     "id": "real-time-ride-analytics-platform",
