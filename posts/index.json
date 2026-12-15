@@ -10,7 +10,8 @@
       "Security",
       "JavaScript"
     ],
-    "draft": false
+    "draft": false,
+    "featured": true
   },
   {
     "slug": "machine-learning-algoritmalar-supervised-unsupervised-ve-reinforcement-learning",
