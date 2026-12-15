@@ -13,6 +13,18 @@
     "draft": false
   },
   {
+    "slug": "machine-learning-ml-vs-statistics",
+    "title": "Machine Learning | ML vs Statistics",
+    "date": "2024-03-12",
+    "summary": "Maşın öyrənməsi və statistika arasındakı fərqlər, classification, regression və clustering.",
+    "tags": [
+      "Machine Learning",
+      "Statistics",
+      "Data Science"
+    ],
+    "draft": false
+  },
+  {
     "slug": "machine-learning-giris",
     "title": "Machine Learning | Giriş",
     "date": "2024-03-11",
