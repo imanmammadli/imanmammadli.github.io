@@ -36,7 +36,8 @@
       "Statistics",
       "Data Science"
     ],
-    "draft": false
+    "draft": false,
+    "featured": true
   },
   {
     "slug": "machine-learning-giris",
