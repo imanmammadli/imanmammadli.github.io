@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "slug": "github-io-admin-panel-desteklemir-bunu-nece-hell-etmek-olar",
+    "title": "GitHub.io admin panel dəstəkləmir: bunu necə həll etmək olar?",
+    "date": "2026-12-16",
+    "summary": "Statik GitHub Pages saytına server olmadan admin panel qurmaq: arxitektura və təhlükəsizlik riskləri.",
+    "tags": [
+      "GitHub Pages",
+      "Web Development",
+      "Security",
+      "JavaScript"
+    ],
+    "draft": false
+  }
+]
