@@ -66,17 +66,19 @@
   },
   {
     "id": "prism",
-    "title": "Prism",
-    "year": "2022",
-    "category": "UI/UX",
-    "description": "An analytics dashboard for product teams, surfacing actionable metrics from disparate data sources in a unified interface.",
-    "tags": [
-      "UI/UX",
-      "React",
-      "D3.js",
-      "GraphQL"
-    ],
+    "title": "Kush",
+    "year": "2026",
+    "category": "Game Development",
     "link": "",
-    "featured": false
+    "featured": false,
+    "tags": [
+      "Godot",
+      "GDScript",
+      "3D",
+      "Mobile",
+      "Game Design",
+      "Game Feel"
+    ],
+    "description": "Kush is a one-handed, vertical-screen 3D mobile game where you guide a small sparrow through a stylized, atmospheric world. Each run is an endless flight across shifting biomes and weather, with energy as your health. Built on the principles of Steve Swink's Game Feel, it aims to make every turn and glide feel responsive. Players collect feathers, unlock achievements, and can unlock a second bird, the eagle. I am developing it solo, from design and programming to marketing."
   }
 ]
