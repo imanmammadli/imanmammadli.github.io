@@ -78,21 +78,5 @@
     ],
     "link": "",
     "featured": false
-  },
-  {
-    "id": "cadence",
-    "title": "Cadence",
-    "year": "2021",
-    "category": "Web Development",
-    "description": "A workflow automation platform enabling engineering teams to build, schedule, and monitor complex processes.",
-    "tags": [
-      "Web Development",
-      "Go",
-      "React",
-      "PostgreSQL",
-      "Docker"
-    ],
-    "link": "",
-    "featured": false
   }
 ]
