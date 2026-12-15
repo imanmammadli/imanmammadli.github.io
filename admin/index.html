@@ -207,6 +207,7 @@
             <div>
               <label>&nbsp;</label>
               <label class="check"><input type="checkbox" id="draft"> Qaralama (saytda görünməsin)</label>
+              <label class="check" style="margin-top:.4rem"><input type="checkbox" id="featured"> Ana səhifədə göstər (ən çox 3)</label>
             </div>
           </div>
           <div class="meta-grid-2">
@@ -380,6 +381,7 @@
       b.className = 'post-link' + (p.slug === currentSlug ? ' active' : '');
       const t = document.createElement('span'); t.className = 't'; t.textContent = p.title;
       if (p.draft) { const badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = 'qaralama'; t.appendChild(badge); }
+      if (p.featured) { const badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = '★ ana səhifə'; t.appendChild(badge); }
       const d = document.createElement('span'); d.className = 'd'; d.textContent = p.date;
       b.append(t, d);
       b.onclick = () => openPost(p.slug);
@@ -405,7 +407,7 @@
     pendingImages = [];
     $('title').value = ''; $('slug').value = ''; $('slug').disabled = false;
     $('date').value = today(); $('summary').value = ''; $('tags').value = '';
-    $('draft').checked = false; $('body').value = '';
+    $('draft').checked = false; $('featured').checked = false; $('body').value = '';
     $('deleteBtn').classList.add('hidden');
     $('saveBtn').textContent = 'Yayımla';
     dirty = false; setStatus('status', '');
@@ -424,7 +426,7 @@
       pendingImages = [];
       $('title').value = meta.title; $('slug').value = meta.slug; $('slug').disabled = true;
       $('date').value = meta.date; $('summary').value = meta.summary || '';
-      $('tags').value = (meta.tags || []).join(', '); $('draft').checked = !!meta.draft;
+      $('tags').value = (meta.tags || []).join(', '); $('draft').checked = !!meta.draft; $('featured').checked = !!meta.featured;
       $('body').value = md || '';
       $('deleteBtn').classList.remove('hidden');
       $('saveBtn').textContent = 'Yadda saxla';
@@ -447,6 +449,7 @@
       summary: $('summary').value.trim(),
       tags: $('tags').value.split(',').map(t => t.trim()).filter(Boolean),
       draft: $('draft').checked,
+      featured: $('featured').checked,
     };
 
     $('saveBtn').disabled = true;
@@ -467,6 +470,7 @@
           .filter(img => body.includes('/' + img.path))   // only images still used
           .map(img => ({ path: img.path, base64: img.base64 })),
       ];
+      const featuredCount = fresh.filter(p => p.featured && !p.draft).length;
       const verb = currentSlug ? 'Update' : 'Add';
       await commit(`${verb} post: ${title}`, changes);
 
@@ -476,9 +480,10 @@
       $('saveBtn').textContent = 'Yadda saxla';
       dirty = false;
       renderList();
-      setStatus('status', meta.draft
+      setStatus('status', (meta.draft
         ? 'Qaralama yadda saxlanıldı ✓'
-        : 'Yayımlandı ✓ — saytda 1-2 dəqiqəyə görünəcək', 'ok');
+        : 'Yayımlandı ✓ — saytda 1-2 dəqiqəyə görünəcək')
+        + (featuredCount > 3 ? ` · Diqqət: ${featuredCount} yazı ana səhifə üçün seçilib, yalnız ən yeni 3-ü görünəcək` : ''), 'ok');
     } catch (e) {
       setStatus('status', 'Xəta: ' + e.message, 'err');
     } finally {
@@ -883,7 +888,7 @@
   $('imgBtn').onclick = () => $('imgInput').click();
   $('imgInput').onchange = e => { addImage(e.target.files[0]); e.target.value = ''; };
   $('title').addEventListener('input', () => { if (!currentSlug) $('slug').placeholder = slugify($('title').value) || 'avtomatik'; });
-  ['title','slug','date','summary','tags','draft','body'].forEach(id =>
+  ['title','slug','date','summary','tags','draft','featured','body'].forEach(id =>
     $(id).addEventListener('input', () => { dirty = true; if (id === 'body') renderPreview(); }));
   $('body').addEventListener('keydown', e => {
     if (e.key === 'Tab') { e.preventDefault(); insertAtCursor('  '); }

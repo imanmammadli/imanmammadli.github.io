@@ -203,7 +203,10 @@
       const res = await fetch('posts/index.json' + bust());
       if (res.ok) posts = await res.json();
     } catch {}
-    posts = posts.filter(p => !p.draft).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+    // posts marked "show on home page" in admin; if none are marked, the latest 3
+    posts = posts.filter(p => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
+    const featured = posts.filter(p => p.featured);
+    posts = (featured.length ? featured : posts).slice(0, 3);
     if (!posts.length) { if (section) section.remove(); return; }
 
     box.innerHTML = '';
