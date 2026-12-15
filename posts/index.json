@@ -13,6 +13,19 @@
     "draft": false
   },
   {
+    "slug": "machine-learning-algoritmalar-supervised-unsupervised-ve-reinforcement-learning",
+    "title": "Machine Learning | Algoritmalar: Supervised, Unsupervised və Reinforcement Learning",
+    "date": "2024-03-21",
+    "summary": "Rəhbərli, rəhbərsiz, yarı rəhbərli və reinforcement öyrənmə nədir, hansı alqoritmlər istifadə olunur?",
+    "tags": [
+      "Machine Learning",
+      "Supervised Learning",
+      "Unsupervised Learning",
+      "Data Science"
+    ],
+    "draft": false
+  },
+  {
     "slug": "machine-learning-ml-vs-statistics",
     "title": "Machine Learning | ML vs Statistics",
     "date": "2024-03-12",
