@@ -68,3 +68,38 @@ h1, h2, h3 { font-family:'Outfit', 'Inter', sans-serif; }
 .prose h1, .prose h2, .prose h3,
 .section-tab { font-family:'Inter', sans-serif; letter-spacing:-.02em; }
 .post-header .page-title { font-weight:300; }
+
+/* Home: blog carousel (latest 3 posts) */
+.blog-carousel {
+  display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 3rem) / 3); gap:1.5rem;
+  overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+}
+.blog-carousel::-webkit-scrollbar { display:none; }
+.blog-card {
+  scroll-snap-align:start; display:flex; flex-direction:column; min-width:0;
+  background:var(--card); padding:1.5rem; transition:.2s ease; border-top:2px solid transparent;
+}
+.blog-card:hover { border-top-color:var(--foreground); }
+.blog-card .mono { font-size:.68rem; color:var(--muted-foreground); }
+.blog-card h3 { font-family:'Inter', sans-serif; font-weight:400; font-size:1.3rem; line-height:1.3; letter-spacing:-.01em; margin:.75rem 0 .6rem; overflow-wrap:anywhere; }
+.blog-card p { color:var(--muted-foreground); font-size:.9rem; line-height:1.6; margin:0; }
+.blog-card .tags { padding-top:1rem; }
+.blog-card .read-more { margin-top:1rem; font-size:.85rem; }
+.carousel-dots { display:none; justify-content:center; gap:.5rem; margin-top:1.25rem; }
+.carousel-dots button { width:.45rem; height:.45rem; border-radius:50%; border:0; padding:0; background:var(--muted); cursor:pointer; }
+.carousel-dots button.active { background:var(--foreground); }
+
+/* Long project names must stay inside their boxes */
+.project-image, .horizontal-image {
+  padding:1rem 1.25rem; text-align:center; overflow:hidden;
+  overflow-wrap:anywhere; line-height:1.15;
+}
+.horizontal-image { font-size:clamp(1.1rem, 2vw, 1.6rem); }
+
+@media (max-width: 900px) {
+  .blog-carousel { grid-auto-columns:calc((100% - 1.5rem) / 2); }
+  .carousel-dots { display:flex; }
+}
+@media (max-width: 700px) {
+  .blog-carousel { grid-auto-columns:85%; gap:1rem; }
+}

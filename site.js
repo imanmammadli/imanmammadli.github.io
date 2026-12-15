@@ -188,8 +188,56 @@
     if (home) { home.innerHTML = ''; if (items[0]) home.appendChild(latestExperience(items[0])); }
   }
 
+  function formatDate(d) {
+    const date = new Date(d + 'T00:00:00');
+    return isNaN(date) ? d : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  // index.html — latest 3 blog posts as a carousel
+  async function initBlog() {
+    const box = document.getElementById('home-blog');
+    if (!box) return;
+    const section = document.getElementById('home-blog-section');
+    let posts = [];
+    try {
+      const res = await fetch('posts/index.json' + bust());
+      if (res.ok) posts = await res.json();
+    } catch {}
+    posts = posts.filter(p => !p.draft).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+    if (!posts.length) { if (section) section.remove(); return; }
+
+    box.innerHTML = '';
+    posts.forEach(p => {
+      const a = el('a', { class: 'blog-card', href: 'blog.html?p=' + encodeURIComponent(p.slug) });
+      a.appendChild(el('span', { class: 'mono' }, formatDate(p.date)));
+      a.appendChild(el('h3', {}, p.title));
+      if (p.summary) a.appendChild(el('p', {}, p.summary));
+      if (p.tags && p.tags.length) a.appendChild(tags(p.tags.slice(0, 4)));
+      a.appendChild(el('span', { class: 'read-more' }, 'Read →'));
+      box.appendChild(a);
+    });
+
+    // dots for the mobile carousel
+    if (posts.length > 1) {
+      const dots = el('div', { class: 'carousel-dots' });
+      posts.forEach((_, i) => {
+        const d = el('button', { type: 'button', 'aria-label': 'Post ' + (i + 1) });
+        d.addEventListener('click', () => box.children[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }));
+        dots.appendChild(d);
+      });
+      box.after(dots);
+      const update = () => {
+        const w = box.children[0].getBoundingClientRect().width || 1;
+        const i = Math.round(box.scrollLeft / w);
+        [...dots.children].forEach((d, j) => d.classList.toggle('active', j === i));
+      };
+      box.addEventListener('scroll', update, { passive: true });
+      update();
+    }
+  }
+
   // used by the admin panel for live previews
   window.SiteRender = { horizontalProject, projectCard, experienceItem };
 
-  document.addEventListener('DOMContentLoaded', () => { initProjects(); initExperience(); });
+  document.addEventListener('DOMContentLoaded', () => { initProjects(); initBlog(); initExperience(); });
 })();
