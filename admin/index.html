@@ -79,7 +79,31 @@
     .status.ok { color:#4E7A4D; }
     .status.err { color:#A2463A; }
 
+    /* section tabs */
+    .section-tabs { display:flex; gap:1.75rem; }
+    .section-tab {
+      cursor:pointer; background:none; border:0; padding:.3rem 0; position:relative;
+      font:300 1.6rem 'Outfit',sans-serif; color:var(--muted-foreground);
+    }
+    .section-tab:hover, .section-tab.active { color:var(--foreground); }
+    .section-tab.active::after { content:""; position:absolute; left:0; right:0; bottom:-.2rem; height:1px; background:var(--foreground); }
+
+    /* collection editor */
+    .coll-item { display:flex; align-items:stretch; border-bottom:1px solid var(--border); }
+    .coll-item .post-link { border-bottom:0; flex:1; min-width:0; }
+    .coll-item .post-link .t { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .order-btns { display:flex; flex-direction:column; justify-content:center; padding-right:.25rem; }
+    .order-btns button { cursor:pointer; background:none; border:0; color:var(--muted-foreground); font-size:.7rem; line-height:1; padding:.2rem .35rem; }
+    .order-btns button:hover:not(:disabled) { color:var(--foreground); }
+    .order-btns button:disabled { opacity:.25; cursor:default; }
+    #orderBtn { margin:1rem 0 0; }
+    .coll-preview { margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--border); }
+    .coll-preview .experience-item { padding:1.5rem 0 0; border-top:0; }
+    .coll-preview .project-list { gap:0; }
+    textarea.lines { min-height:12rem; }
+
     @media (max-width: 900px) {
+      .section-tab { font-size:1.25rem; }
       .layout { grid-template-columns:1fr; }
       .sidebar { position:static; }
       .post-links { max-height:14rem; }
@@ -96,7 +120,7 @@
     <div class="container nav-inner" style="width:min(100% - 3rem, 80rem)">
       <a class="brand" lang="en" href="../index.html">Iman Mammadli · Admin</a>
       <nav class="nav-links">
-        <a href="../blog.html" target="_blank">Saytda bax ↗</a>
+        <a href="../index.html" target="_blank">Saytda bax ↗</a>
       </nav>
     </div>
   </header>
@@ -127,14 +151,40 @@
     <!-- APP -->
     <section id="appView" class="hidden">
       <div class="topbar">
-        <h1>Blog yazıları</h1>
+        <nav class="section-tabs">
+          <button class="section-tab active" data-view="blog">Blog</button>
+          <button class="section-tab" data-view="projects">Layihələr</button>
+          <button class="section-tab" data-view="experience">Təcrübə</button>
+        </nav>
         <div class="row">
           <span class="status" id="whoami"></span>
           <button class="btn small" id="logoutBtn">Çıxış</button>
         </div>
       </div>
 
-      <div class="layout">
+      <!-- PROJECTS / EXPERIENCE -->
+      <div class="layout hidden" id="collView">
+        <aside class="sidebar">
+          <button class="btn primary" id="collNewBtn">+ Yeni</button>
+          <div class="post-links" id="collLinks"></div>
+          <button class="btn hidden" id="orderBtn">Sıranı yadda saxla</button>
+        </aside>
+        <div>
+          <div id="collForm"></div>
+          <div class="actions">
+            <button class="btn primary" id="collSaveBtn">Yadda saxla</button>
+            <button class="btn danger hidden" id="collDeleteBtn">Sil</button>
+            <span class="status" id="collStatus"></span>
+          </div>
+          <div class="coll-preview">
+            <label>Önizləmə</label>
+            <div id="collPreview"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOG -->
+      <div class="layout" id="blogView">
         <aside class="sidebar">
           <button class="btn primary" id="newBtn">+ Yeni yazı</button>
           <div class="post-links" id="postLinks"></div>
@@ -196,8 +246,9 @@
     </section>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <script src="../vendor/marked.min.js"></script>
+  <script src="../vendor/purify.min.js"></script>
+  <script src="../site.js"></script>
   <script>
   // ===== Settings =====
   const OWNER  = 'imanmammadli';
@@ -486,6 +537,300 @@
     dirty = true; renderPreview();
   }
 
+  // ===== Projects & Experience (JSON lists in data/) =====
+  const COLLECTIONS = {
+    projects: {
+      path: 'data/projects.json',
+      newLabel: '+ Yeni layihə',
+      itemName: 'layihə',
+      sub: x => [x.year, x.category].filter(Boolean).join(' · ') + (x.featured ? '  ★' : ''),
+      fields: [
+        { key: 'title', label: 'Layihənin adı', type: 'text', required: true, wide: true },
+        { key: 'year', label: 'İl', type: 'text', placeholder: '2026' },
+        { key: 'category', label: 'Kateqoriya', type: 'text', list: true, placeholder: 'Data Engineering' },
+        { key: 'link', label: 'Link (GitHub, demo…)', type: 'text', placeholder: 'https://github.com/…' },
+        { key: 'featured', label: 'Ana səhifədə göstər (ən çox 4)', type: 'checkbox' },
+        { key: 'tags', label: 'Texnologiyalar (vergüllə)', type: 'tags', placeholder: 'Python, Kafka, dbt', wide: true },
+        { key: 'description', label: 'Təsvir (boş sətir = yeni abzas)', type: 'textarea', wide: true },
+      ],
+      preview: x => { const w = document.createElement('div'); w.className = 'project-list'; w.appendChild(SiteRender.horizontalProject(x)); return w; },
+    },
+    experience: {
+      path: 'data/experience.json',
+      newLabel: '+ Yeni iş yeri',
+      itemName: 'iş yeri',
+      sub: x => [x.company, x.period].filter(Boolean).join(' · '),
+      fields: [
+        { key: 'title', label: 'Vəzifə', type: 'text', required: true, wide: true },
+        { key: 'company', label: 'Şirkət', type: 'text', required: true },
+        { key: 'period', label: 'Müddət', type: 'text', placeholder: 'Aug 2023 — Present' },
+        { key: 'subtitle', label: 'Alt sətir', type: 'text', placeholder: 'Şirkət · Şöbə · Şəhər', wide: true },
+        { key: 'location', label: 'Yer', type: 'text', placeholder: 'Baku, Azerbaijan' },
+        { key: 'logoText', label: 'Loqo yazısı', type: 'text', placeholder: 'XS' },
+        { key: 'logoColor', label: 'Loqo rəngi', type: 'color' },
+        { key: 'description', label: 'Qısa təsvir', type: 'textarea', wide: true },
+        { key: 'bullets', label: 'Vəzifələr (hər sətir bir bənd)', type: 'lines', wide: true },
+      ],
+      preview: x => SiteRender.experienceItem(x, 0),
+    },
+  };
+
+  let collName = null;      // 'projects' | 'experience'
+  let collItems = [];
+  let collCurrentId = null; // null = new item
+  let orderDirty = false;
+
+  function collDef() { return COLLECTIONS[collName]; }
+
+  function buildForm() {
+    const def = collDef();
+    const form = $('collForm');
+    form.innerHTML = '';
+    const grid = document.createElement('div');
+    grid.className = 'meta-grid-2';
+    form.appendChild(grid);
+    def.fields.forEach(f => {
+      const wrap = document.createElement('div');
+      wrap.className = 'field';
+      if (f.wide) wrap.style.gridColumn = '1 / -1';
+      const id = 'f_' + f.key;
+      let input;
+      if (f.type === 'checkbox') {
+        const lab = document.createElement('label'); lab.className = 'check';
+        input = document.createElement('input'); input.type = 'checkbox'; input.id = id;
+        lab.append(input, document.createTextNode(' ' + f.label));
+        wrap.appendChild(document.createElement('label')).innerHTML = '&nbsp;';
+        wrap.appendChild(lab);
+      } else {
+        const lab = document.createElement('label'); lab.htmlFor = id; lab.textContent = f.label + (f.required ? ' *' : '');
+        if (f.type === 'textarea' || f.type === 'lines') {
+          input = document.createElement('textarea'); input.rows = f.type === 'lines' ? 10 : 5;
+          if (f.type === 'lines') input.className = 'lines';
+        } else {
+          input = document.createElement('input'); input.type = f.type === 'color' ? 'color' : 'text';
+        }
+        input.id = id;
+        if (f.placeholder) input.placeholder = f.placeholder;
+        if (f.list) {
+          const dl = document.createElement('datalist'); dl.id = id + '_list';
+          [...new Set(collItems.map(x => x[f.key]).filter(Boolean))].forEach(v => {
+            const o = document.createElement('option'); o.value = v; dl.appendChild(o);
+          });
+          input.setAttribute('list', dl.id); wrap.appendChild(dl);
+        }
+        wrap.append(lab, input);
+      }
+      input.addEventListener('input', () => { dirty = true; renderCollPreview(); });
+      grid.appendChild(wrap);
+    });
+  }
+
+  function readForm() {
+    const x = {};
+    collDef().fields.forEach(f => {
+      const input = $('f_' + f.key);
+      if (f.type === 'checkbox') x[f.key] = input.checked;
+      else if (f.type === 'tags') x[f.key] = input.value.split(',').map(t => t.trim()).filter(Boolean);
+      else if (f.type === 'lines') x[f.key] = input.value.split('\n').map(t => t.trim()).filter(Boolean);
+      else if (f.type === 'textarea') x[f.key] = input.value.replace(/\r\n/g, '\n').trim();
+      else x[f.key] = input.value.trim();
+    });
+    return x;
+  }
+
+  function fillForm(x) {
+    collDef().fields.forEach(f => {
+      const input = $('f_' + f.key);
+      const v = x ? x[f.key] : undefined;
+      if (f.type === 'checkbox') input.checked = !!v;
+      else if (f.type === 'tags') input.value = (v || []).join(', ');
+      else if (f.type === 'lines') input.value = (v || []).join('\n');
+      else if (f.type === 'color') input.value = v || '#7A766D';
+      else input.value = v || '';
+    });
+  }
+
+  function renderCollPreview() {
+    const box = $('collPreview');
+    box.innerHTML = '';
+    const x = readForm();
+    if (!x.title) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Formu doldurduqca burada görünəcək.'; box.appendChild(p); return; }
+    box.appendChild(collDef().preview(x));
+  }
+
+  function renderCollList() {
+    const def = collDef();
+    const wrap = $('collLinks');
+    wrap.innerHTML = '';
+    if (!collItems.length) {
+      const p = document.createElement('p'); p.className = 'hint'; p.style.padding = '.75rem .5rem';
+      p.textContent = 'Hələ heç nə yoxdur.'; wrap.appendChild(p);
+    }
+    collItems.forEach((x, i) => {
+      const row = document.createElement('div'); row.className = 'coll-item';
+      const b = document.createElement('button');
+      b.className = 'post-link' + (x.id === collCurrentId ? ' active' : '');
+      const t = document.createElement('span'); t.className = 't'; t.textContent = x.title;
+      const d = document.createElement('span'); d.className = 'd'; d.textContent = def.sub(x);
+      b.append(t, d);
+      b.onclick = () => openCollItem(x.id);
+      const ob = document.createElement('div'); ob.className = 'order-btns';
+      const up = document.createElement('button'); up.textContent = '▲'; up.title = 'Yuxarı'; up.disabled = i === 0;
+      const dn = document.createElement('button'); dn.textContent = '▼'; dn.title = 'Aşağı'; dn.disabled = i === collItems.length - 1;
+      up.onclick = () => moveItem(i, -1);
+      dn.onclick = () => moveItem(i, 1);
+      ob.append(up, dn);
+      row.append(b, ob);
+      wrap.appendChild(row);
+    });
+    $('orderBtn').classList.toggle('hidden', !orderDirty);
+  }
+
+  function moveItem(i, dir) {
+    const j = i + dir;
+    if (j < 0 || j >= collItems.length) return;
+    [collItems[i], collItems[j]] = [collItems[j], collItems[i]];
+    orderDirty = true;
+    renderCollList();
+    setStatus('collStatus', 'Sıra dəyişdi — "Sıranı yadda saxla" bas.');
+  }
+
+  // apply local order to a freshly read list (items unknown locally keep their place at the end)
+  function applyLocalOrder(fresh) {
+    const pos = new Map(collItems.map((x, i) => [x.id, i]));
+    return fresh.slice().sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e9) - (pos.has(b.id) ? pos.get(b.id) : 1e9));
+  }
+
+  async function readColl() {
+    const raw = await readFile(collDef().path);
+    return raw ? JSON.parse(raw) : [];
+  }
+
+  async function writeColl(list, message) {
+    await commit(message, [{ path: collDef().path, content: JSON.stringify(list, null, 2) + '\n' }]);
+    collItems = list;
+    orderDirty = false;
+  }
+
+  function newCollItem() {
+    if (!confirmLeave()) return;
+    collCurrentId = null;
+    fillForm(null);
+    $('collDeleteBtn').classList.add('hidden');
+    dirty = false; setStatus('collStatus', '');
+    renderCollPreview(); renderCollList();
+    $('f_title').focus();
+  }
+
+  function openCollItem(id) {
+    if (!confirmLeave()) return;
+    const x = collItems.find(i => i.id === id);
+    if (!x) return;
+    collCurrentId = id;
+    fillForm(x);
+    $('collDeleteBtn').classList.remove('hidden');
+    dirty = false; setStatus('collStatus', '');
+    renderCollPreview(); renderCollList();
+  }
+
+  async function saveCollItem() {
+    const def = collDef();
+    const x = readForm();
+    const missing = def.fields.filter(f => f.required && !x[f.key]).map(f => f.label);
+    if (missing.length) return setStatus('collStatus', 'Doldur: ' + missing.join(', '), 'err');
+    if (x.link && !/^https?:\/\//i.test(x.link)) return setStatus('collStatus', 'Link https:// ilə başlamalıdır.', 'err');
+
+    $('collSaveBtn').disabled = true;
+    setStatus('collStatus', 'Göndərilir…');
+    try {
+      let fresh = await readColl();
+      if (orderDirty) fresh = applyLocalOrder(fresh);
+      if (collCurrentId) {
+        x.id = collCurrentId;
+        const i = fresh.findIndex(it => it.id === collCurrentId);
+        if (i >= 0) fresh[i] = x; else fresh.unshift(x);
+      } else {
+        let id = slugify(x.title) || 'item';
+        while (fresh.some(it => it.id === id)) id += '-' + Math.random().toString(36).slice(2, 5);
+        x.id = id;
+        fresh.unshift(x);   // new items go to the top
+      }
+      // keep id as the first key in the file
+      const ordered = { id: x.id }; Object.keys(x).forEach(k => { if (k !== 'id') ordered[k] = x[k]; });
+      fresh = fresh.map(it => it.id === x.id ? ordered : it);
+
+      await writeColl(fresh, `${collCurrentId ? 'Update' : 'Add'} ${def.itemName === 'layihə' ? 'project' : 'experience'}: ${x.title}`);
+      collCurrentId = x.id;
+      $('collDeleteBtn').classList.remove('hidden');
+      dirty = false;
+      renderCollList();
+      setStatus('collStatus', 'Yadda saxlanıldı ✓ — saytda 1-2 dəqiqəyə görünəcək', 'ok');
+    } catch (e) {
+      setStatus('collStatus', 'Xəta: ' + e.message, 'err');
+    } finally {
+      $('collSaveBtn').disabled = false;
+    }
+  }
+
+  async function saveOrder() {
+    $('orderBtn').disabled = true;
+    setStatus('collStatus', 'Sıra göndərilir…');
+    try {
+      const fresh = applyLocalOrder(await readColl());
+      await writeColl(fresh, `Reorder ${collName}`);
+      renderCollList();
+      setStatus('collStatus', 'Sıra yadda saxlanıldı ✓', 'ok');
+    } catch (e) {
+      setStatus('collStatus', 'Xəta: ' + e.message, 'err');
+    } finally {
+      $('orderBtn').disabled = false;
+    }
+  }
+
+  async function deleteCollItem() {
+    if (!collCurrentId) return;
+    const x = collItems.find(i => i.id === collCurrentId);
+    if (!confirm(`"${x ? x.title : collCurrentId}" silinsin?`)) return;
+    $('collDeleteBtn').disabled = true;
+    setStatus('collStatus', 'Silinir…');
+    try {
+      let fresh = (await readColl()).filter(i => i.id !== collCurrentId);
+      if (orderDirty) fresh = applyLocalOrder(fresh);
+      await writeColl(fresh, `Delete ${collName === 'projects' ? 'project' : 'experience'}: ${x ? x.title : collCurrentId}`);
+      dirty = false;
+      newCollItem();
+      setStatus('collStatus', 'Silindi ✓', 'ok');
+    } catch (e) {
+      setStatus('collStatus', 'Xəta: ' + e.message, 'err');
+    } finally {
+      $('collDeleteBtn').disabled = false;
+    }
+  }
+
+  async function showView(view) {
+    if (!confirmLeave()) return false;
+    if (orderDirty && !confirm('Yadda saxlanmamış sıra dəyişikliyi itəcək. Davam edilsin?')) return false;
+    dirty = false; orderDirty = false;
+    document.querySelectorAll('.section-tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+    const isBlog = view === 'blog';
+    $('blogView').classList.toggle('hidden', !isBlog);
+    $('collView').classList.toggle('hidden', isBlog);
+    if (isBlog) { collName = null; return true; }
+
+    collName = view;
+    $('collNewBtn').textContent = collDef().newLabel;
+    setStatus('collStatus', 'Yüklənir…');
+    try {
+      collItems = await readColl();
+      buildForm();
+      collCurrentId = null; fillForm(null);
+      $('collDeleteBtn').classList.add('hidden');
+      renderCollList(); renderCollPreview();
+      setStatus('collStatus', '');
+    } catch (e) { setStatus('collStatus', 'Yüklənmədi: ' + e.message, 'err'); }
+    return true;
+  }
+
   // ===== Login =====
   async function tryLogin(t) {
     token = t;
@@ -527,7 +872,8 @@
 
   $('logoutBtn').onclick = () => {
     if (!confirmLeave()) return;
-    store.del(TOKEN_KEY); dirty = false; showLogin();
+    store.del(TOKEN_KEY); dirty = false; orderDirty = false;
+    showView('blog'); showLogin();
   };
 
   // ===== Wiring =====
@@ -543,11 +889,19 @@
     if (e.key === 'Tab') { e.preventDefault(); insertAtCursor('  '); }
   });
   document.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 's' && !$('appView').classList.contains('hidden')) { e.preventDefault(); save(); }
+    if ((e.ctrlKey || e.metaKey) && e.key === 's' && !$('appView').classList.contains('hidden')) {
+      e.preventDefault();
+      collName ? saveCollItem() : save();
+    }
   });
+  document.querySelectorAll('.section-tab').forEach(b => b.onclick = () => showView(b.dataset.view));
+  $('collNewBtn').onclick = newCollItem;
+  $('collSaveBtn').onclick = saveCollItem;
+  $('collDeleteBtn').onclick = deleteCollItem;
+  $('orderBtn').onclick = saveOrder;
   $('tabEdit').onclick = () => { $('split').className = 'split show-edit'; };
   $('tabPreview').onclick = () => { renderPreview(); $('split').className = 'split show-preview'; };
-  window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('beforeunload', e => { if (dirty || orderDirty) { e.preventDefault(); e.returnValue = ''; } });
 
   // ===== Start =====
   (async () => {

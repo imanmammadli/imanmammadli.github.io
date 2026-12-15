@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
 /* Blog styles — used by blog.html and admin/index.html (on top of theme.css) */
 
 .post-list { display:flex; flex-direction:column; border-bottom:1px solid var(--border); }
@@ -44,3 +46,25 @@
   .post-item { grid-template-columns:1fr; gap:.4rem; padding:1.6rem 0; }
   .post-item .mono { padding-top:0; }
 }
+
+/* Projects & experience rendered from data/*.json */
+.horizontal-project.kind-data { border-left-color:var(--data); }
+.horizontal-project.kind-ui { border-left-color:var(--ui); }
+.horizontal-project.kind-web { border-left-color:var(--web); }
+.horizontal-project.kind-mobile { border-left-color:var(--mobile); }
+.horizontal-project.kind-other { border-left-color:var(--other); }
+.category.other { color:var(--other); background:rgba(155,142,165,.12); }
+.project-link { display:inline-block; margin-top:1rem; font-size:.85rem; color:var(--foreground); }
+.project-link:hover { text-decoration:underline; text-underline-offset:.2em; }
+.project-title-link { transition:.15s; }
+.project-title-link::after { content:" ↗"; font-size:.7em; color:var(--muted-foreground); }
+.project-title-link:hover { text-decoration:underline; text-underline-offset:.2em; }
+
+/* Azerbaijani letters (ə) — Outfit has no ə, so headings fall back to Inter for missing glyphs,
+   and blog pages use Inter fully for a consistent look */
+h1, h2, h3 { font-family:'Outfit', 'Inter', sans-serif; }
+.post-header .page-title,
+.post-item h2,
+.prose h1, .prose h2, .prose h3,
+.section-tab { font-family:'Inter', sans-serif; letter-spacing:-.02em; }
+.post-header .page-title { font-weight:300; }

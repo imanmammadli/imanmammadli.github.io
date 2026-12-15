@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="blog.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
   <header class="nav">
@@ -70,66 +72,8 @@
           </div>
           <a class="view-all" href="projects.html">View all →</a>
         </div>
-      <!-- PROJECT 1 -->
-        <div class="project-grid">
-          <article class="project-card">
-            <div class="project-image">imanmammadli.github.io</div>
-            <div class="project-body">
-              <div class="project-meta"><span>2024</span><span class="category web">Web Development</span></div>
-              <h3>imanmammadli.github.io</h3>
-              <p>This is a website I developed for portfolio purposes. The project was primarily built using fundamental web technologies 
-                such as HTML, CSS, and JavaScript, with a focus on practically applying and demonstrating the knowledge gained in these 
-                areas.
-
-                Since the website is hosted and served through GitHub, no separate admin panel or management interface has been implemented. 
-                Content updates and other modifications are currently carried out manually.</p>
-              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GIT</span><span>GitHub Pages</span></div>
-            </div>
-          </article>
-
-
-        <!-- PROJECT 2 -->
-          <article class="project-card">
-            <div class="project-image">SQL Problems</div>
-            <div class="project-body">
-              <div class="project-meta"><span>2024</span><span class="category data">Data Analytics</span></div>
-              <h3>SQL Problems</h3>
-              <p>This project contains various resources I used to improve my SQL query-solving skills and strengthen my understanding 
-                of database concepts, along with the answers to the questions from those resources.
-
-                The repository  includes the SQL tasks I have solved and their corresponding solutions. The main purpose of this project 
-                is to strengthen my practical knowledge of SQL and databases and to organize my learning process.
-              </p>
-              <div class="tags"><span>SQL</span><span>PostgreSQL</span><span>TSQL</span><span>Database Design</span></div>
-            </div>
-          </article>
-        
-
-        <!-- PROJECT 3 -->
-          <article class="project-card">
-            <div class="project-image">Real-Time Ride Analytics Platform</div>
-            <div class="project-body">
-              <div class="project-meta"><span>2026</span><span class="category data">Data & Platform Engineering</span></div>
-              <h3>Real-Time Ride Analytics Platform</h3>
-              <p>This Real-Time Data Pipeline project, built for Uber/Bolt-style ride-hailing platforms, processes incoming ride events as a data stream. 
-                Using Kafka and Spark Streaming, the data is sent to PostgreSQL in real time to power live dashboards, 
-                while simultaneously being transformed via S3/MinIO and dbt to land in the BigQuery Data Warehouse. Finally, analytics are visualized using 
-                Power BI or Tableau. Based on a professional Lambda/Kappa architecture, this end-to-end system showcases my core data engineering skills.</p>
-              <div class="tags"><span>PostgreSQL</span><span>DWH</span><span>Kafka</span><span>MinIO</span><span>Spark</span><span>Python</span><span>dbt</span><span>Power BI</span></div>
-            </div>
-          </article>
-
-
-        <!-- PROJECT 4 -->
-          <article class="project-card">
-            <div class="project-image">Relay</div>
-            <div class="project-body">
-              <div class="project-meta"><span>2022</span><span class="category mobile">Mobile Development</span></div>
-              <h3>Relay</h3>
-              <p>A cross-platform messaging SDK designed for reliability in low-connectivity environments.</p>
-              <div class="tags"><span>Swift</span><span>Kotlin</span><span>React Native</span></div>
-            </div>
-          </article>
+      <div class="project-grid" id="home-projects">
+          <p class="mono muted">Loading…</p>
         </div>
 
         <a class="mobile-view-all" href="projects.html">View all projects →</a>
@@ -146,67 +90,8 @@
           <a class="view-all" href="experience.html">View all →</a>
         </div>
 
-        <div class="latest-experience">
-          <div class="company-logo stripe">XS</div>
-          <div>
-            <p class="mono muted">Aug 2023 — Present</p>
-            <h3>Lead Data Engineering & Analytics</h3>
-            <p class="company">Xalq Sigorta · Data Engineering & Analytics · Baku Azerbaijan, AZ</p>
-            <p class="description">Lead data analysis, actuarial analytics, and data engineering initiatives across insurance and financial 
-              datasets, delivering data-driven solutions for strategic decision-making and operational efficiency.</p>
-              <ul>
-                  <li>
-                    Apply actuarial methods and advanced statistical analysis to insurance and
-                        financial data, supporting risk assessment and strategic decision-making
-                  </li>
-
-                  <li>
-                  Design, optimize, and maintain complex data solutions in T-SQL environments,
-                  improving query performance and data accessibility
-                  </li>
-
-                  <li>
-                  Develop Machine Learning models using Python libraries for risk forecasting,
-                  predictive analysis, and business intelligence
-                  </li>
-
-                  <li>
-                  Automate manual business processes by developing Web Scraping solutions and
-                  Python-based data collection and transformation pipelines
-                  </li>
-
-                  <li>
-                  Build robust data cleaning and preprocessing workflows to improve data quality,
-                  consistency, and reliability across analytical processes
-                  </li>
-
-                  <li>
-                  Design and develop interactive real-time dashboards in Power BI, enabling
-                  stakeholders to monitor key business and operational metrics
-                  </li>
-
-                  <li>
-                  Develop and maintain official analytical reports using SSRS for management
-                  and business reporting requirements
-                  </li>
-
-                  <li>
-                  Implement Data Quality monitoring practices to identify, validate, and resolve
-                  inconsistencies across critical datasets
-                  </li>
-
-                  <li>
-                  Design and implement modern ETL/ELT methodologies for scalable data integration,
-                  transformation, and analytics workflows
-                  </li>
-
-                  <li>
-                  Collaborate with business and technical stakeholders to translate complex
-                  insurance data into actionable analytical insights
-                  </li>
-                </ul>
-
-          </div>
+        <div id="home-experience">
+          <p class="mono muted">Loading…</p>
         </div>
 
         <a class="mobile-view-all" href="experience.html">View all experience →</a>

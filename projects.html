@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="blog.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
   <header class="nav">
@@ -27,88 +29,10 @@
       <p class="eyebrow">Selected Work</p>
       <h1 class="page-title">Projects</h1>
 
-      <div class="filters">
-        <button class="filter active" data-filter="all">All</button>
-        <button class="filter" data-filter="Data Engineering">Data Engineering</button>
-        <button class="filter" data-filter="Data Analytics">Data Analytics</button>
-        <button class="filter" data-filter="UI/UX">UI/UX</button>
-        <button class="filter" data-filter="Web Development">Web Development</button>
-        <button class="filter" data-filter="Mobile Development">Mobile Development</button>
-      </div>
+      <div class="filters" id="project-filters"></div>
 
-      <div class="project-list">
-        <article class="horizontal-project" data-category="Data Engineering">
-          <div class="horizontal-image">imanmammadli.io</div>
-          <div class="horizontal-body">
-            <div class="project-meta"><span>2024</span><span class="category data">Web Development</span></div>
-            <h2>imanmammadli.github.io</h2>
-            <p>This is a website I developed for portfolio purposes. The project was primarily built using fundamental web technologies 
-              such as HTML, CSS, and JavaScript, with a focus on practically applying and demonstrating the knowledge gained in these 
-              areas.
-
-              Since the website is hosted and served through GitHub, no separate admin panel or management interface has been implemented. 
-              Content updates and other modifications are currently carried out manually.</p>
-            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GIT</span><span>GitHub Pages</span></div>
-          </div>
-        </article>
-
-        <article class="horizontal-project" data-category="Data Analytics">
-          <div class="horizontal-image">SQL Problems</div>
-          <div class="horizontal-body">
-            <div class="project-meta"><span>2024</span><span class="category data">Data Analytics</span></div>
-            <h2>SQL Problems</h2>
-            <p>This project contains various resources I used to improve my SQL query-solving skills and strengthen my understanding 
-              of database concepts, along with the answers to the questions from those resources.
-
-              The repository  includes the SQL tasks I have solved and their corresponding solutions. The main purpose of this project 
-              is to strengthen my practical knowledge of SQL and databases and to organize my learning process.
-            </p>
-            <div class="tags"><span>SQL</span><span>PostgreSQL</span><span>TSQL</span><span>Database Design</span></div>
-          </div>
-        </article>
-
-        <article class="horizontal-project" data-category="Data & Platform Engineering">
-          <div class="horizontal-image">Real-Time Ride Analytics Platform</div>
-          <div class="horizontal-body">
-            <div class="project-meta"><span>2026</span><span class="category data">Data & Platform Engineering</span></div>
-            <h2>Real-Time Ride Analytics Platform</h2>
-            <p>This Real-Time Data Pipeline project, built for Uber/Bolt-style ride-hailing platforms, processes incoming ride events as a data stream. 
-              Using Kafka and Spark Streaming, the data is sent to PostgreSQL in real time to power live dashboards, 
-              while simultaneously being transformed via S3/MinIO and dbt to land in the BigQuery Data Warehouse. Finally, analytics are visualized using 
-              Power BI or Tableau. Based on a professional Lambda/Kappa architecture, this end-to-end system showcases my core data engineering skills.</p>
-            <div class="tags"><span>PostgreSQL</span><span>DWH</span><span>Kafka</span><span>MinIO</span><span>Spark</span><span>Python</span><span>dbt</span><span>Power BI</span></div>
-          </div>
-        </article>
-
-        <article class="horizontal-project" data-category="Mobile Development">
-          <div class="horizontal-image">Relay</div>
-          <div class="horizontal-body">
-            <div class="project-meta"><span>2022</span><span class="category mobile">Mobile Development</span></div>
-            <h2>Relay</h2>
-            <p>A cross-platform messaging SDK for mobile applications designed for reliability and consistency in low-connectivity environments.</p>
-            <div class="tags"><span>Mobile Development</span><span>Swift</span><span>Kotlin</span><span>React Native</span></div>
-          </div>
-        </article>
-
-        <article class="horizontal-project" data-category="UI/UX">
-          <div class="horizontal-image">Prism</div>
-          <div class="horizontal-body">
-            <div class="project-meta"><span>2022</span><span class="category ui">UI/UX</span></div>
-            <h2>Prism</h2>
-            <p>An analytics dashboard for product teams, surfacing actionable metrics from disparate data sources in a unified interface.</p>
-            <div class="tags"><span>UI/UX</span><span>React</span><span>D3.js</span><span>GraphQL</span></div>
-          </div>
-        </article>
-
-        <article class="horizontal-project" data-category="Web Development">
-          <div class="horizontal-image">Cadence</div>
-          <div class="horizontal-body">
-            <div class="project-meta"><span>2021</span><span class="category web">Web Development</span></div>
-            <h2>Cadence</h2>
-            <p>A workflow automation platform enabling engineering teams to build, schedule, and monitor complex processes.</p>
-            <div class="tags"><span>Web Development</span><span>Go</span><span>React</span><span>PostgreSQL</span><span>Docker</span></div>
-          </div>
-        </article>
+      <div class="project-list" id="project-list">
+        <p class="mono muted">Loading…</p>
       </div>
     </div>
   </main>
@@ -118,22 +42,5 @@
     <span class="mono">Azerbaijan Baku, AZ</span>
   </footer>
 
-  <script>
-    const filters = document.querySelectorAll(".filter");
-    const projects = document.querySelectorAll(".horizontal-project");
-
-    filters.forEach(button => {
-      button.addEventListener("click", () => {
-        filters.forEach(b => b.classList.remove("active"));
-        button.classList.add("active");
-
-        const selected = button.dataset.filter;
-
-        projects.forEach(project => {
-          project.hidden = selected !== "all" && project.dataset.category !== selected;
-        });
-      });
-    });
-  </script>
 </body>
 </html>

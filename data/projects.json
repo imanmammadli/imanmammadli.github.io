@@ -1,0 +1,98 @@
+[
+  {
+    "id": "imanmammadli-github-io",
+    "title": "imanmammadli.github.io",
+    "year": "2024",
+    "category": "Web Development",
+    "description": "This is a website I developed for portfolio purposes. The project was primarily built using fundamental web technologies such as HTML, CSS, and JavaScript, with a focus on practically applying and demonstrating the knowledge gained in these areas.\n\nSince the website is hosted and served through GitHub, no separate admin panel or management interface has been implemented. Content updates and other modifications are currently carried out manually.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "GIT",
+      "GitHub Pages"
+    ],
+    "link": "",
+    "featured": true
+  },
+  {
+    "id": "sql-problems",
+    "title": "SQL Problems",
+    "year": "2024",
+    "category": "Data Analytics",
+    "description": "This project contains various resources I used to improve my SQL query-solving skills and strengthen my understanding of database concepts, along with the answers to the questions from those resources.\n\nThe repository includes the SQL tasks I have solved and their corresponding solutions. The main purpose of this project is to strengthen my practical knowledge of SQL and databases and to organize my learning process.",
+    "tags": [
+      "SQL",
+      "PostgreSQL",
+      "TSQL",
+      "Database Design"
+    ],
+    "link": "",
+    "featured": true
+  },
+  {
+    "id": "real-time-ride-analytics-platform",
+    "title": "Real-Time Ride Analytics Platform",
+    "year": "2026",
+    "category": "Data & Platform Engineering",
+    "description": "This Real-Time Data Pipeline project, built for Uber/Bolt-style ride-hailing platforms, processes incoming ride events as a data stream. Using Kafka and Spark Streaming, the data is sent to PostgreSQL in real time to power live dashboards, while simultaneously being transformed via S3/MinIO and dbt to land in the BigQuery Data Warehouse. Finally, analytics are visualized using Power BI or Tableau. Based on a professional Lambda/Kappa architecture, this end-to-end system showcases my core data engineering skills.",
+    "tags": [
+      "PostgreSQL",
+      "DWH",
+      "Kafka",
+      "MinIO",
+      "Spark",
+      "Python",
+      "dbt",
+      "Power BI"
+    ],
+    "link": "",
+    "featured": true
+  },
+  {
+    "id": "relay",
+    "title": "Relay",
+    "year": "2022",
+    "category": "Mobile Development",
+    "description": "A cross-platform messaging SDK for mobile applications designed for reliability and consistency in low-connectivity environments.",
+    "tags": [
+      "Mobile Development",
+      "Swift",
+      "Kotlin",
+      "React Native"
+    ],
+    "link": "",
+    "featured": true
+  },
+  {
+    "id": "prism",
+    "title": "Prism",
+    "year": "2022",
+    "category": "UI/UX",
+    "description": "An analytics dashboard for product teams, surfacing actionable metrics from disparate data sources in a unified interface.",
+    "tags": [
+      "UI/UX",
+      "React",
+      "D3.js",
+      "GraphQL"
+    ],
+    "link": "",
+    "featured": false
+  },
+  {
+    "id": "cadence",
+    "title": "Cadence",
+    "year": "2021",
+    "category": "Web Development",
+    "description": "A workflow automation platform enabling engineering teams to build, schedule, and monitor complex processes.",
+    "tags": [
+      "Web Development",
+      "Go",
+      "React",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "link": "",
+    "featured": false
+  }
+]

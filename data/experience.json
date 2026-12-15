@@ -1,0 +1,42 @@
+[
+  {
+    "id": "xalq-sigorta",
+    "title": "Lead Data Engineering & Analytics",
+    "company": "Xalq Sigorta",
+    "subtitle": "Xalq Sigorta · Data Engineering & Analytics · Baku Azerbaijan, AZ",
+    "period": "Aug 2023 — Present",
+    "location": "Baku, Azerbaijan, AZ",
+    "logoText": "XS",
+    "logoColor": "#635BFF",
+    "description": "Lead data analysis, actuarial analytics, and data engineering initiatives across insurance and financial datasets, delivering data-driven solutions for strategic decision-making and operational efficiency.",
+    "bullets": [
+      "Apply actuarial methods and advanced statistical analysis to insurance and financial data, supporting risk assessment and strategic decision-making",
+      "Design, optimize, and maintain complex data solutions in T-SQL environments, improving query performance and data accessibility",
+      "Develop Machine Learning models using Python libraries for risk forecasting, predictive analysis, and business intelligence",
+      "Automate manual business processes by developing Web Scraping solutions and Python-based data collection and transformation pipelines",
+      "Build robust data cleaning and preprocessing workflows to improve data quality, consistency, and reliability across analytical processes",
+      "Design and develop interactive real-time dashboards in Power BI, enabling stakeholders to monitor key business and operational metrics",
+      "Develop and maintain official analytical reports using SSRS for management and business reporting requirements",
+      "Implement Data Quality monitoring practices to identify, validate, and resolve inconsistencies across critical datasets",
+      "Design and implement modern ETL/ELT methodologies for scalable data integration, transformation, and analytics workflows",
+      "Collaborate with business and technical stakeholders to translate complex insurance data into actionable analytical insights"
+    ]
+  },
+  {
+    "id": "ondokuz-mayis-university",
+    "title": "Business Analyst & IT Specialist Intern",
+    "company": "Ondokuz Mayis University",
+    "subtitle": "Ondokuz Mayis University · Internship",
+    "period": "Sep 2021 — Jun 2022",
+    "location": "Samsun Turkey, TR",
+    "logoText": "OMU",
+    "logoColor": "#FF9900",
+    "description": "Developed interactive games and immersive VR environments using Unity while bridging technical execution with requirements documentation as a business analyst and managing cross-functional team workflows.",
+    "bullets": [
+      "Programmed game mechanics and core features using Unity engine, building playable prototypes and working with VR technologies",
+      "Authored comprehensive business analysis documentation, user stories, and technical requirements for game projects",
+      "Led a cross-functional project team, coordinating task distribution, development timelines, and delivery milestones",
+      "Contributed to web development tasks and provided technical hardware support, including computer assembly and system optimization"
+    ]
+  }
+]
