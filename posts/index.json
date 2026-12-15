@@ -24,7 +24,8 @@
       "Unsupervised Learning",
       "Data Science"
     ],
-    "draft": false
+    "draft": false,
+    "featured": true
   },
   {
     "slug": "machine-learning-ml-vs-statistics",
