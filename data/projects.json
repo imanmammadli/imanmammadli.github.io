@@ -59,7 +59,8 @@
     "tags": [
       "Mobile Development",
       "Flutter",
-      "Figma"
+      "Dart",
+      "C++"
     ],
     "description": "A mobile app (Android and iOS, built with Flutter) that helps you cut down on caffeine with a plan that steps down week by week. No accounts, no servers: everything stays on your device.\n\nI built this on my own as a portfolio project, from the design to the code. It is not published on any app store."
   },
